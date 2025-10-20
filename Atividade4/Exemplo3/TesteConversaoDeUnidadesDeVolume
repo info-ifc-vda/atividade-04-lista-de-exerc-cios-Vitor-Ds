@@ -1,0 +1,40 @@
+public class TesteConversaoDeUnidadesDeVolume {
+    public static void main(String[] args) {
+        // Exemplos de valores para teste
+        double litro = 1.0;
+        double cm3 = 1000.0;
+        double m3 = 1.0;
+        double pe3 = 35.32;
+        double pol3 = 231.0;
+        double galao = 1.0;
+
+        // Testes de conversões envolvendo litros
+        System.out.println("=== Conversões com Litros ===");
+        System.out.println(litro + " litro(s) = " + ConversaoDeUnidadesDeVolume.litroParaCentimetroCubico(litro) + " centímetros cúbicos");
+        System.out.println(cm3 + " centímetros cúbicos = " + ConversaoDeUnidadesDeVolume.centimetroCubicoParaLitro(cm3) + " litro(s)");
+        System.out.println(litro + " litro(s) = " + ConversaoDeUnidadesDeVolume.litroParaMetroCubico(litro) + " metro(s) cúbico(s)");
+        System.out.println(litro + " litro(s) = " + ConversaoDeUnidadesDeVolume.litroParaGalaoAmericano(litro) + " galão(ões) americano(s)");
+
+        // Testes de conversões envolvendo metros cúbicos
+        System.out.println("\n=== Conversões com Metros Cúbicos ===");
+        System.out.println(m3 + " metro(s) cúbico(s) = " + ConversaoDeUnidadesDeVolume.metroCubicoParaLitro(m3) + " litro(s)");
+        System.out.println(m3 + " metro(s) cúbico(s) = " + ConversaoDeUnidadesDeVolume.metroCubicoParaPeCubico(m3) + " pé(s) cúbico(s)");
+        System.out.println(pe3 + " pé(s) cúbico(s) = " + ConversaoDeUnidadesDeVolume.peCubicoParaMetroCubico(pe3) + " metro(s) cúbico(s)");
+
+        // Testes de conversões envolvendo galões americanos
+        System.out.println("\n=== Conversões com Galões Americanos ===");
+        System.out.println(galao + " galão(ões) americano(s) = " + ConversaoDeUnidadesDeVolume.galaoAmericanoParaLitro(galao) + " litro(s)");
+        System.out.println(galao + " galão(ões) americano(s) = " + ConversaoDeUnidadesDeVolume.galaoAmericanoParaPolegadaCubica(galao) + " polegada(s) cúbica(s)");
+        System.out.println(pol3 + " polegada(s) cúbica(s) = " + ConversaoDeUnidadesDeVolume.polegadaCubicaParaGalaoAmericano(pol3) + " galão(ões) americano(s)");
+
+        // Teste adicional: Conversão em cadeia (ex.: litro -> cm³ -> litro)
+        System.out.println("\n=== Teste de Conversão em Cadeia ===");
+        double valorOriginal = 5.0; // 5 litros
+        double convertidoParaCm3 = ConversaoDeUnidadesDeVolume.litroParaCentimetroCubico(valorOriginal);
+        double convertidoDeVolta = ConversaoDeUnidadesDeVolume.centimetroCubicoParaLitro(convertidoParaCm3);
+        System.out.println("Valor original: " + valorOriginal + " litros");
+        System.out.println("Convertido para cm³: " + convertidoParaCm3 + " cm³");
+        System.out.println("Convertido de volta para litros: " + convertidoDeVolta + " litros");
+        System.out.println("Diferença (devido a arredondamento): " + Math.abs(valorOriginal - convertidoDeVolta));
+    }
+}
